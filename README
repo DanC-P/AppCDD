@@ -1,0 +1,27 @@
+# App CDD (Controle de Despesas) em Python
+
+Este é um projeto pessoal criado para desenvolver e evoluir minhas habilidades práticas em Python e no desenvolvimento de interfaces gráficas (GUI).
+
+A primeira versão da aplicação será construída acompanhando um tutorial do YouTube. Após sua conclusão, o projeto passará a receber melhorias, novas funcionalidades e alterações visuais desenvolvidas por mim.
+
+**Créditos pelo tutorial:** Tutor Angolano (Usando Python)  
+https://www.youtube.com/@usandopython
+
+## Objetivos
+
+- Aprender a estrutura de aplicações em Python.
+- Praticar Git e GitHub utilizando commits organizados.
+- Aprender o desenvolvimento de interfaces gráficas (GUI).
+- Evoluir o projeto com funcionalidades e identidade visual próprias após concluir o tutorial.
+
+## Status
+
+> 🚧 Em desenvolvimento — versão inicial baseada no tutorial (v1.0).
+
+## Roadmap
+
+- [ ] Concluir a versão do tutorial.
+- [ ] Refatorar o código quando necessário.
+- [ ] Melhorar a interface da aplicação.
+- [ ] Adicionar novas funcionalidades.
+- [ ] Publicar uma versão própria do projeto.
