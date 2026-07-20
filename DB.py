@@ -11,7 +11,7 @@ with con:  ### Gerencia a transação automaticamente: faz commit() se tudo der 
     cur = con.cursor() ### Variavel responsavel por navegar no banco.
     cur.execute("""CREATE TABLE Categories
                 (id INTEGER PRIMARY KEY AUTOINCREMENT,
-                 nome TEXT)""") ### Criando uma tabela de categorias e usando o cursor para executar o comando no banco.
+                 name TEXT)""") ### Criando uma tabela de categorias e usando o cursor para executar o comando no banco.
     
 ## Criando Tabela de Receitas
 with con:
@@ -29,6 +29,6 @@ with con:
 
     
 # TODO: 
-# Alterar a coluna 'category' para 'category_id'.
-# Criar uma chave estrangeira para a tabela Category e que conecte entre o Revenue (Receita) e Expense (Gastos)
-# Revisitar o codigo inteiro antes de fazer as alteracoes no banco para nao quebrar as funcionalidades da aplicacao.
+# [] Alterar a coluna 'category' para 'category_id'.
+# [] Criar uma chave estrangeira para a tabela Category e que conecte entre o Revenue (Receita) e Expense (Gastos)
+# [] Revisitar o codigo inteiro antes de fazer as alteracoes no banco para nao quebrar as funcionalidades da aplicacao.
