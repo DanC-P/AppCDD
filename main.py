@@ -5,6 +5,14 @@ from tkinter import Tk, ttk ## Redundancia para destacar a importacao do Tk e tt
 # Importando Pillow
 from PIL import Image, ImageTk
 
+# Importando barra de progresso do Tkinter
+from tkinter.ttk import Progressbar
+
+# Importando graficos do Matplotlib
+from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
+import matplotlib.pyplot as plt
+from matplotlib.figure import Figure
+
 # Cores pre-definidas
 co0 = "#2e2d2b"  # Preta
 co1 = "#feffff"  # branca
@@ -48,9 +56,37 @@ app_img = Image.open('log.png') ### Atribuindo a imagem log a variavel app_img
 app_img = app_img.resize((45, 45)) ### Ajustando o tamanho da imagem, 45x45px
 app_img = ImageTk.PhotoImage(app_img)
 
-app_logo = Label(frameTop, image=app_img, text=" Controle de Despesas", width=900, compound=LEFT, padx=5, relief=RAISED, anchor=NW, font=('Verdana 20 bold'), bg=co1, fg=co4)
-app_logo.place(x=0, y=0)
+app_logo = Label(frameTop, image=app_img, text=" Controle de Despesas", width=900, compound=LEFT, padx=5, relief=RAISED, anchor=NW, font=('Verdana 20 bold'), bg=co1, fg=co4) ### Posiciona o Frame na terceira linha da janela usando o Grid.
+app_logo.place(x=0, y=0) ### Posiciona o cabeçalho no canto superior esquerdo do Frame.
 
+# Trabalhando no Frame Middle
+
+## Porcentagem
+
+def percentage():
+    l_name = Label(frameMiddle, text="Porcentagem da Receita Gasta", height=1, anchor=NW, font=('Verdana 12'), bg=co1, fg=co4) ### Criando o Label no frame do meio
+    l_name.place(x=7, y=5)
+
+    
+    style = ttk.Style() ### Instanciando o Estilo
+    style.theme_use('default') ### Mantendo o tema original da barra
+    style.configure('black.Horizontal.TProgressbar', background='#DAED6B') ### Configurando a cor da barra
+    style.configure('TProgressbar', thickness=25) ### Configurando a largura da barra
+    
+    bar = Progressbar(frameMiddle, length=180, style='black.Horizontal.TProgressbar') ### Instanciando a barra de progresso junto do estilo configurado
+    bar.place(x=10, y=35)
+    bar['value'] = 50 ### Aplicando 50% de valor para a barra de progresso
+
+    value = 50
+
+    l_percent = Label(frameMiddle, text="{:,.2f}%".format(value), anchor=NW, font=('Verdana 12'), bg=co1, fg=co4) ### Criando o Label da porcentagem da barra no frame do meio
+    l_percent.place(x=200, y=35)
+
+
+
+
+# Inicia a função de porcentagem do programa
+percentage()
 # Inicia o loop principal da interface gráfica
 window.mainloop()  ## Mantém a janela aberta e processa os eventos (cliques, teclado, etc.).
 
