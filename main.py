@@ -82,11 +82,63 @@ def percentage():
     l_percent = Label(frameMiddle, text="{:,.2f}%".format(value), anchor=NW, font=('Verdana 12'), bg=co1, fg=co4) ### Criando o Label da porcentagem da barra no frame do meio
     l_percent.place(x=200, y=35)
 
+# Função para graficos de barra
+def graphic_bar():
+    categories_list = ['Renda', 'Despesas', 'Saldo']
+    values_list = [3000, 2000, 6236]
 
+    ## Instancia a figura e atribui os objetos do eixo
+    figure = plt.Figure(figsize=(4, 3.45), dpi=60)
+    ax = figure.add_subplot(111)
+
+    ax.bar(categories_list, values_list, color=colors, width=0.9) ### Distribui os valores e categorias, alem de definir a cor e largura entre eles.
+
+    ## Cria uma lista para coletar os dados do plt.patches
+    
+    c = 0 ### Inicializa um contador para acessar os valores da lista
+
+    for i in ax.patches: ## Percorre cada barra do gráfico para adicionar o valor acima dela
+        ax.text(i.get_x()-.001, i.get_height()+5, str("{:,.0f}".format(values_list[c])), fontsize=17, fontstyle='italic', verticalalignment='bottom', color='dimgrey')
+        c += 1
+    
+    ax.set_xticklabels(categories_list, fontsize=16) ### Define os nomes exibidos no eixo X
+    
+    ax.patch.set_facecolor('#ffffff') ### Define a cor de fundo da área do gráfico
+
+    ## Personaliza a borda inferior do gráfico
+    ax.spines['bottom'].set_color('#CCCCCC')
+    ax.spines['bottom'].set_linewidth(1)
+
+    ## Remove a espessura das bordas superior e direita
+    ax.spines['right'].set_linewidth(0)
+    ax.spines['top'].set_linewidth(0)
+
+    ## Personaliza a borda esquerda do gráfico
+    ax.spines['left'].set_color('#CCCCCC')
+    ax.spines['left'].set_linewidth(1)
+
+    ## Oculta as bordas superior, direita e esquerda
+    ax.spines['top'].set_visible(False)
+    ax.spines['right'].set_visible(False)
+    ax.spines['left'].set_visible(False)
+
+    ax.tick_params(bottom=False, left=False) ### Remove as marcações (ticks) dos eixos X e Y
+
+    ax.set_axisbelow(True) ### Mantém os elementos do gráfico acima da grade
+
+    ## Desativa as linhas de grade dos eixos Y e X
+    ax.yaxis.grid(False, color='#EEEEEE')
+    ax.xaxis.grid(False)
+
+    canva = FigureCanvasTkAgg(figure, frameMiddle) ### Cria o canvas do Matplotlib dentro da janela Tkinter
+
+    canva.get_tk_widget().place(x=10, y=70) ### Posiciona o gráfico no Frame do meio
 
 
 # Inicia a função de porcentagem do programa
 percentage()
+# Inicia a função de grafico de barra
+graphic_bar()
 # Inicia o loop principal da interface gráfica
 window.mainloop()  ## Mantém a janela aberta e processa os eventos (cliques, teclado, etc.).
 
