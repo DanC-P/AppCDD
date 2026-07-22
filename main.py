@@ -2,6 +2,9 @@
 from tkinter import *
 from tkinter import Tk, ttk ## Redundancia para destacar a importacao do Tk e ttk
 
+# Importando Pillow
+from PIL import Image, ImageTk
+
 # Cores pre-definidas
 co0 = "#2e2d2b"  # Preta
 co1 = "#feffff"  # branca
@@ -37,6 +40,16 @@ frameMiddle.grid(row=1,column=0, pady=1, padx=0, sticky=NSEW) ## Posiciona o Fra
 
 frameBottom = Frame(window, width=1043, height=300, bg=co1, relief="flat") ## Cria o Frame inferior da aplicação.
 frameBottom.grid(row=2,column=0, pady=0, padx=10, sticky=NSEW) ## Posiciona o Frame na terceira linha da janela usando o Grid.
+
+# Trabalhando no frame Top
+
+## Acessando a imagem
+app_img = Image.open('log.png') ### Atribuindo a imagem log a variavel app_img
+app_img = app_img.resize((45, 45)) ### Ajustando o tamanho da imagem, 45x45px
+app_img = ImageTk.PhotoImage(app_img)
+
+app_logo = Label(frameTop, image=app_img, text=" Controle de Despesas", width=900, compound=LEFT, padx=5, relief=RAISED, anchor=NW, font=('Verdana 20 bold'), bg=co1, fg=co4)
+app_logo.place(x=0, y=0)
 
 # Inicia o loop principal da interface gráfica
 window.mainloop()  ## Mantém a janela aberta e processa os eventos (cliques, teclado, etc.).
