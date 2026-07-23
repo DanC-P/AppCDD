@@ -48,6 +48,8 @@ frameMiddle.grid(row=1,column=0, pady=1, padx=0, sticky=NSEW) ## Posiciona o Fra
 
 frameBottom = Frame(window, width=1043, height=300, bg=co1, relief="flat") ## Cria o Frame inferior da aplicação.
 frameBottom.grid(row=2,column=0, pady=0, padx=10, sticky=NSEW) ## Posiciona o Frame na terceira linha da janela usando o Grid.
+frame_gra_pie = Frame(frameMiddle, width=500, height=250, bg=co2) ## Cria o Frame responsavel por ter o grafico de pizza
+frame_gra_pie.place(x=415, y=5)
 
 # Trabalhando no frame Top
 
@@ -134,11 +136,58 @@ def graphic_bar():
 
     canva.get_tk_widget().place(x=10, y=70) ### Posiciona o gráfico no Frame do meio
 
+# Funcao de resumo total
+def general_summary():
+    value = [500,600,420]
+
+    # Primeira linha
+    l_row = Label(frameMiddle, text="", width=215, height=1, anchor=NW, font=('Arial 1'), bg='#545454')
+    l_row.place(x=309, y=52)
+    l_summary = Label(frameMiddle, text="Total Renda Mensal      ".upper(), anchor=NW, font=('Verdana 12'), bg=co1, fg='#83A9E6')
+    l_summary.place(x=309, y=35)
+    l_summary = Label(frameMiddle, text="R$ {:,.2f}".format(value[0]), anchor=NW, font=('arial 17'), bg=co1, fg='#545454')
+    l_summary.place(x=309, y=70)
+
+    #Segunda linha
+    l_row = Label(frameMiddle, text="", width=215, height=1, anchor=NW, font=('Arial 1'), bg='#545454')
+    l_row.place(x=309, y=132)
+    l_summary = Label(frameMiddle, text="Total Despesas Mensais  ".upper(), anchor=NW, font=('Verdana 12'), bg=co1, fg='#83A9E6')
+    l_summary.place(x=309, y=115)
+    l_summary = Label(frameMiddle, text="R$ {:,.2f}".format(value[1]), anchor=NW, font=('arial 17'), bg=co1, fg='#545454')
+    l_summary.place(x=309, y=150)
+
+    #Terceira linha
+    l_row = Label(frameMiddle, text="", width=215, height=1, anchor=NW, font=('Arial 1'), bg='#545454')
+    l_row.place(x=309, y=207)
+    l_summary = Label(frameMiddle, text="Total Saldo da Caixa      ".upper(), anchor=NW, font=('Verdana 12'), bg=co1, fg='#83A9E6')
+    l_summary.place(x=309, y=190)
+    l_summary = Label(frameMiddle, text="R$ {:,.2f}".format(value[2]), anchor=NW, font=('arial 17'), bg=co1, fg='#545454')
+    l_summary.place(x=309, y=220)
+
+# Funcao grafico pie
+def graphic_pie():
+    figure = plt.Figure(figsize=(5,3), dpi=90) ## Cria uma figura do Matplotlib e define seu tamanho
+    ax = figure.add_subplot(111) ## Adiciona uma área para desenhar o gráfico
+    values_list = [345,225,534] ## Lista com os valores que serão representados no gráfico
+    categories_list = ['Renda', 'Despesa', 'Saldo'] ## Lista com as categorias correspondentes aos valores
+    explode = [] ## Cria uma lista para destacar levemente cada fatia do gráfico
+
+    for i in categories_list:
+        explode.append(0.05)
+
+    ax.pie(values_list, explode=explode, wedgeprops=dict(width=0.2), autopct='%1.1f%%', colors=colors, shadow=True, startangle=90) ## Gera um gráfico de pizza em formato de rosca
+    ax.legend(categories_list, loc='center right', bbox_to_anchor=(1.55, 0.50)) ## Adiciona a legenda ao lado direito do gráfico
+    canva_category = FigureCanvasTkAgg(figure, frame_gra_pie) ## Insere o gráfico na interface Tkinter
+    canva_category.get_tk_widget().grid(row=0, column=0) ## Insere o gráfico na interface Tkinter
 
 # Inicia a função de porcentagem do programa
 percentage()
 # Inicia a função de grafico de barra
 graphic_bar()
+# Inicia a funcao de resumo geral
+general_summary()
+# Inicia a funcao de grafico de pizza
+graphic_pie()
 # Inicia o loop principal da interface gráfica
 window.mainloop()  ## Mantém a janela aberta e processa os eventos (cliques, teclado, etc.).
 
